@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lady Gaga Fan Page</title>
+
+</head>
+<body>
+
+    <header>
+    <h1>🎶💖Little Monsters Unite!💖🎶</h1>
+    <nav>
+        <a href="#about">About Gaga</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Join Us</a>
+    </nav>
+    </header>
+
+    <section class="welcome">
+    <h2>Welcome to the Lady Gaga Fan Page</h2>
+    </section>
+
+    <section class="content" id="about">
+    <h3>About Lady Gaga</h3>
+    <p>Stefani Joanne Angelina Germanotta, known professionally as <strong>Lady Gaga</strong>, is a global pop icon, actress, and philanthropist. Renowned for her powerful vocals, theatrical performances, and fearless style, Gaga has become one of the most influential artists of the 21st century.</p>
+    <p>From chart-topping hits like <em>Poker Face</em>, <em>Bad Romance</em>, and <em>Shallow</em>, to starring in award-winning films, Gaga continues to inspire millions of fans worldwide. Her devoted fanbase, lovingly called the "Little Monsters," celebrate her artistry, activism, and courage.</p>
+    </section>
+
+    <section class="content" id="gallery" style="border: 5px dashed rgb(223, 104, 124);">
+    <h3>Gallery</h3>
+    <div class="gallery">
+        <img src="Lady Gaga Interview 2015.jpg" alt="Lady Gaga 2015" data-title="Lady Gaga Interview 2015" data-description="Lady Gaga during a 2015 interview, sharing her passion for music and creativity.">
+        <img src="Lady_Gaga_at_the_2019_Golden_Globes.jpg" alt="Lady Gaga 2019" data-title="Golden Globes 2019" data-description="Lady Gaga at the 2019 Golden Globes, where she won for her performance in A Star Is Born.">
+        <img src="Lady_Gaga_-_Joanne_World_Tour.jpg" alt="Lady Gaga Concert" data-title="Joanne World Tour" data-description="An iconic moment from Lady Gaga's Joanne World Tour, dazzling fans with her energy and stage presence.">
+        <img src="Lady_Gaga_at_the_2019_ACM_Awards.jpg" alt="Lady Gaga ACM Awards" data-title="ACM Awards 2019" data-description="Lady Gaga stunning at the ACM Awards in 2019, showcasing her glamorous style.">
+        <img src="Grammys.jpg"Lady Gaga ACM Awards" data-title="Grammys Awards 2019" data-description="Sweeping up already! Lady Gaga took home two Grammy Awards on Sunday, February 10, before the show even began at the Staples Center in Los Angeles.">
+        <img src="Lady Gaga Grammys 2025.jpg" alt="Lady Gaga Grammys 2025" data-title="Lady Gaga Grammys 2025" data-description=".Lady Gaga showcased why there's a million reasons to love her fashion at the 2025 Grammys, hosted by Trevor Noah, arriving in style at the Crypto.com Arena Feb. 2 in an all-black dress.">
+    </div>
+    </section>
+
+    <section class="content" id="contact">
+    <h3>Join the Fan Club</h3>
+    <p>Are you a proud Little Monster?💕Stay updated with news, events, and fan projects. Connect with us at <strong>jugan.edrian@gmail.com</strong>.</p>
+    </section>
+
+    <!-- Modal -->
+<div class="modal" id="imgModal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div class="modal-content">
+        <span class="prev" onclick="changeSlide(-1)">&#10094;</span>
+        <img id="modalImg" src="" alt="">
+        <div class="details">
+        <h4 id="modalTitle"></h4>
+        <p id="modalDesc"></p>
+        <!-- View Details Button -->
+        <a id="btn1" class="details-button" href="#">View Full Details</a>
+        </div>
+        <span class="next" onclick="changeSlide(1)">&#10095;</span>
+    </div>
+</div>
+
+
+    <footer>
+    &copy; 2025 Lady Gaga Fan Page | Made by Edrian Jugan🌟
+    </footer>
+
+   <script>
+const modal = document.getElementById("imgModal");
+const modalImg = document.getElementById("modalImg");
+const modalTitle = document.getElementById("modalTitle");
+const modalDesc = document.getElementById("modalDesc");
+const galleryImgs = document.querySelectorAll(".gallery img");
+const detailsBtn = document.getElementById("btn1");
+let currentIndex = 0;
+
+galleryImgs.forEach((img, index) => {
+    img.addEventListener("click", () => {
+        openModal(index);
+    });
+});
+
+function openModal(index) {
+    currentIndex = index;
+    modal.style.display = "flex";
+    updateModal();
+}
+
+function closeModal() {
+    modal.style.display = "none";
+}
+
+function changeSlide(step) {
+    currentIndex += step;
+    if (currentIndex < 0) currentIndex = galleryImgs.length - 1;
+    if (currentIndex >= galleryImgs.length) currentIndex = 0;
+    updateModal();
+}
+
+function updateModal() {
+    const img = galleryImgs[currentIndex];
+    modalImg.src = img.src;
+    modalTitle.textContent = img.getAttribute("data-title");
+    modalDesc.textContent = img.getAttribute("data-description");
+
+    // Link each image to its details page
+    detailsBtn.href = `details_${currentIndex + 1}.html`;
+}
+
+window.addEventListener("click", (e) => {
+    if (e.target === modal) {
+        closeModal();
+    }
+});
+</script>
+
+</body>
+</html>

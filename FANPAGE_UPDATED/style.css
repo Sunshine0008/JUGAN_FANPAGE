@@ -1,0 +1,324 @@
+    style
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+  max-width: 1200px;   /* keeps content centered */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+    body {
+      background-color: #111;
+      color: #f5f5f5;
+    }
+
+    header {
+      background: linear-gradient(90deg, #e60073, #6600ff);
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    .welcome {
+      background-image: url("lady-gaga-abracadabra.jpg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      height: 450px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-shadow: 2px 2px 10px black;
+    }
+
+    .welcome h2 {
+      font-size: 3em;
+      background: rgba(0,0,0,0.5);
+      padding: 15px 25px;
+      border-radius: 10px;
+    }
+
+    .content {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .content h3 {
+      margin-bottom: 20px;
+      color: #ff66cc;
+      font-size: 2em;
+      margin-top: -20px;
+    }
+
+    .content p {
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .gallery img {
+      width: 280px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(241, 108, 81, 0.978);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+
+.modal-content {
+  background: #222;
+  display: flex;
+  flex-direction: column; /* stack image and details nicely */
+  max-width: 800px;
+  width: 90%;             /* responsive */
+  border-radius: 12px;
+  overflow: hidden;
+  animation: zoomIn 0.3s ease-in-out;
+  position: relative;
+}
+
+.modal img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.details {
+  padding: 20px;
+  text-align: center;  /* center text + button */
+}
+
+
+    .details h4 {
+      color: #ff66cc;
+      margin-bottom: 15px;
+    }
+
+    .details p {
+      line-height: 1.5;
+    }
+
+    .close {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      font-size: 3em;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: rgba(255,102,204,0.8);
+    }
+
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2em;
+      padding: 10px 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: rgb(233, 233, 233);
+      user-select: none;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .prev:hover, .next:hover {
+      color: rgba(255,102,204,0.8);
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      background: linear-gradient(90deg, #6600ff, #e60073);
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 40px;
+      font-size: 0.9em;
+    }
+
+    .details-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #e60073, #6600ff);
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.details-button:hover {
+  background: linear-gradient(90deg, #6600ff, #e60073);
+}
+
+
+/* Mobile & Tablet Responsive Adjustments */
+@media (max-width: 992px) {
+  header h1 {
+    font-size: 2.2em;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 8px 10px;
+    font-size: 0.95em;
+  }
+
+  .welcome {
+    height: 300px;
+  }
+
+  .welcome h2 {
+    font-size: 2em;
+    padding: 10px 15px;
+  }
+
+  .content h3 {
+    font-size: 1.7em;
+    text-align: center;
+  }
+
+  .content p {
+    font-size: 1em;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  .gallery {
+    gap: 15px;
+  }
+
+  .gallery img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+  }
+
+  .modal-content {
+    flex-direction: column; /* stack img and text vertically */
+    width: 95%;
+    max-width: 600px;
+  }
+
+  .details {
+    width: 100%;
+    text-align: center;
+  }
+
+  .details-button {
+    width: 100%;
+    max-width: 250px;
+  }
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.8em;
+    padding: 0 10px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    margin: 5px;
+    font-size: 0.85em;
+  }
+
+  .welcome {
+    height: 220px;
+  }
+
+  .welcome h2 {
+    font-size: 1.5em;
+  }
+
+  .content {
+    padding: 20px 15px;
+  }
+
+  .content h3 {
+    font-size: 1.5em;
+  }
+
+  .modal img {
+    max-height: 250px;
+  }
+
+  footer {
+    font-size: 0.8em;
+    padding: 20px 0;
+  }
+}
